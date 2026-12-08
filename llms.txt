@@ -1,10 +1,10 @@
 # envstack
 
-> . Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+> Layered configuration for Rust: environment variables, TOML files, and CLI args with type-safe extraction and validation. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
 
 ## Crates
 
-- [envstack](https://docs.rs/envstack): v?, 
+- [envstack](https://docs.rs/envstack): v1.0.1, Layered configuration for Rust: environment variables, TOML files, and CLI args with type-safe extraction and validation
 
 ## Docs
 
