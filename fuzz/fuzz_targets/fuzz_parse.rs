@@ -9,8 +9,8 @@ fuzz_target!(|data: &[u8]| {
     let s = String::from_utf8_lossy(&data[..data.len().min(64 * 1024)]);
 
     // Malformed TOML/YAML must return Err, never panic.
-    let _ = TomlLayer::from_str(&s);
-    let _ = YamlLayer::from_str(&s);
+    let _ = TomlLayer::parse(&s);
+    let _ = YamlLayer::parse(&s);
 
     // Through the stack builder: parse, then typed extraction of the merged
     // layers — every step is Result and must not panic on adversarial input.
@@ -22,11 +22,11 @@ fuzz_target!(|data: &[u8]| {
     }
 
     // TOML layer whose parsed JSON is then treated as defaults must not panic.
-    if let Ok(layer) = TomlLayer::from_str(&s) {
+    if let Ok(layer) = TomlLayer::parse(&s) {
         let stack = ConfigStack::new().with_layer(layer);
         let _ = stack.merge();
     }
-    if let Ok(layer) = YamlLayer::from_str(&s) {
+    if let Ok(layer) = YamlLayer::parse(&s) {
         let stack = ConfigStack::new().with_layer(layer);
         let _ = stack.merge();
     }
